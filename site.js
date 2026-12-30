@@ -266,7 +266,10 @@
                 ['Joseph Liao', 'Urology'],
                 ['Ridvan Yesiloglu', 'scVision collaborator'],
                 ['Yuming Jiang', 'Dynomap collaborator'],
-                ['Ariana Rahman', 'GenoIntig collaborator']
+                ['Ariana Rahman', 'GenoRefine collaborator'],
+                ['Ucchwas Talukder Utsha', 'Jeus and BioGlyph collaborator'],
+                ['Md Atik Ahamed', 'MolCrew collaborator'],
+                ['Anusha Kalbasi', 'BioNetFM collaborator']
               ]
             },
             {
@@ -648,7 +651,8 @@
     const previousBehavior = root.style.scrollBehavior;
     const nav = document.querySelector('.nav');
     root.style.scrollBehavior = 'auto';
-    window.scrollTo(0, Math.max(0, target.offsetTop - (nav?.offsetHeight || 0)));
+    const top = target.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, Math.max(0, top - (nav?.offsetHeight || 0) - (targetId === 'presentations' ? 24 : 0)));
     window.requestAnimationFrame(() => { root.style.scrollBehavior = previousBehavior; });
   };
 

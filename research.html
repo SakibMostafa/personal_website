@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20260908-1">
-  <script src="site.js?v=20260908-3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261230-1">
+  <script src="site.js?v=20261230-1" defer></script>
 </head>
 <body>
 <div class="a-root page">
@@ -46,14 +46,14 @@
       <h1 class="research-title reveal">Representation is part of the <em>scientific question.</em></h1>
       <div class="research-intro reveal">
         <p>Biomedical measurements often arrive in forms that hide their internal relationships: columns in a table, nodes in a graph, or genes in a sparse vector. I develop models that learn or preserve those relationships as spatial structure.</p>
-        <p>The result is a shared research direction across cancer, genomics, and single-cell biology: stronger prediction paired with a representation that scientists can inspect, perturb, and reason about.</p>
+        <p>I also develop AI agents that coordinate specialized models and analysis tools. My goal is to let researchers trace a prediction, a proposed molecular edit or an answer to a research question back to the data and calculations behind it.</p>
       </div>
     </section>
 
     <section class="section research-platforms">
       <div class="section-heading reveal">
-        <div><div class="a-section-label">Public platforms</div><h2>Six ways to make biological structure learnable.</h2></div>
-        <p>Each project has an interactive site with the paper, central figures, demonstrations, and examples. These are research artifacts—not generic software demos.</p>
+        <div><div class="a-section-label">Public platforms</div><h2>Eight tools for biomedical research.</h2></div>
+        <p>Explore how these tools represent biomedical data, analyze networks and coordinate specialized models for data analysis and molecular design.</p>
       </div>
 
       <div class="platform-list">
@@ -90,8 +90,20 @@
         <article class="platform-row reveal">
           <div class="platform-index">06</div>
           <div class="platform-name"><span>Structural language</span><h3>BioGlyph</h3></div>
-          <div class="platform-copy"><p>A deterministic compiler that converts network topology into named structural roles, reports the measurements supporting each role, and describes structural counterfactuals for frozen language models.</p><div class="platform-tags"><span>In development</span><span>Graph reasoning</span><span>Counterfactuals</span></div></div>
-          <div class="platform-action"><strong>In development</strong><span>manuscript in preparation</span><a href="https://islamlab.org/bioglyph/" target="_blank" rel="noopener noreferrer">Explore BioGlyph ↗</a></div>
+          <div class="platform-copy"><p>A deterministic compiler that converts network topology into named structural roles, reports the measurements supporting each role, and describes structural counterfactuals for frozen language models.</p><div class="platform-tags"><span>Network topology</span><span>Graph reasoning</span><span>Counterfactuals</span></div></div>
+          <div class="platform-action"><strong>20 networks</strong><span>across five domains</span><a href="https://islamlab.org/bioglyph/" target="_blank" rel="noopener noreferrer">Explore BioGlyph ↗</a><a href="https://arxiv.org/abs/2609.03229" target="_blank" rel="noopener noreferrer">arXiv</a></div>
+        </article>
+        <article class="platform-row reveal">
+          <div class="platform-index">07</div>
+          <div class="platform-name"><span>Biomedical AI agents</span><h3>Jeus</h3></div>
+          <div class="platform-copy"><p>Jeus takes a question and biomedical data, plans an analysis and executes it step by step. It keeps a record of the calculations so researchers can check how it reached an answer.</p><div class="platform-tags"><span>Data analysis</span><span>Clinical prediction</span></div></div>
+          <div class="platform-action"><strong>24 tasks</strong><span>in clinical prediction</span><a href="https://islamlab.org/jeus/" target="_blank" rel="noopener noreferrer">Explore Jeus ↗</a></div>
+        </article>
+        <article class="platform-row reveal">
+          <div class="platform-index">08</div>
+          <div class="platform-name"><span>Molecular design</span><h3>MolCrew</h3></div>
+          <div class="platform-copy"><p>A language model coordinates four molecular specialists on a local computer. RDKit checks the proposed structures and measures how each edit changes their properties.</p><div class="platform-tags"><span>Molecular generation</span><span>Property prediction</span><span>Editing</span></div></div>
+          <div class="platform-action"><strong>4 specialists</strong><span>coordinated by one language model</span><a href="https://app.islamlab.org/molcrew/" target="_blank" rel="noopener noreferrer">Explore MolCrew ↗</a><a href="https://arxiv.org/abs/2611.03676" target="_blank" rel="noopener noreferrer">arXiv</a></div>
         </article>
       </div>
     </section>
@@ -110,40 +122,56 @@
 
     <section class="section selected-work">
       <div class="section-heading section-heading--compact reveal">
-        <div><div class="a-section-label">Selected current work</div><h2>Research in progress and preprints.</h2></div>
+        <div><div class="a-section-label">Current work</div><h2>Manuscripts and preprints.</h2></div>
         <a class="section-link" href="publications.html">All publications →</a>
       </div>
       <div class="nature-grid reveal">
         <div class="nature-item">
           <div class="nature-head"><div class="nature-title">Vision-Based Deep Learning of Biomedical Tabular Data via Self-Supervised Cartographic Representation</div><div class="nature-venue">Dynomap</div></div>
-          <div class="nature-meta"><span>Under review · Nature Communications</span><span class="dot-sep"></span><a href="https://arxiv.org/abs/2603.22675" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">arXiv:2603.22675</a></div>
+          <div class="nature-meta"><span>Nature Communications · Under revision</span><span class="dot-sep"></span><a href="https://arxiv.org/abs/2603.22675" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">arXiv:2603.22675</a></div>
+        </div>
+        <div class="nature-item">
+          <div class="nature-head"><div class="nature-title">Language-Encoded Structural Topology Enables Generalizable Foundation Models for Graph-Structured Data</div><div class="nature-venue">Graph Foundation Model</div></div>
+          <div class="nature-meta"><span>Nature Computational Science · Under revision</span><span class="dot-sep"></span><a href="https://arxiv.org/abs/2604.06391" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">arXiv:2604.06391</a></div>
         </div>
         <div class="nature-item">
           <div class="nature-head"><div class="nature-title">Transformation of Biological Networks into Images via Semantic Cartography for Visual Interpretation and Scalable Deep Analysis</div><div class="nature-venue">Graph2Image</div></div>
-          <div class="nature-meta"><span>Under review · Nature Biomedical Engineering</span><span class="dot-sep"></span><a href="https://arxiv.org/abs/2512.07040" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">arXiv:2512.07040</a></div>
-        </div>
-        <div class="nature-item">
-          <div class="nature-head"><div class="nature-title">Language-Encoded Structural Topology Enables Generalizable Foundation Models for Graph-Structured Data</div><div class="nature-venue">Graph foundation model</div></div>
-          <div class="nature-meta"><span>Under review · Nature Computational Science</span><span class="dot-sep"></span><a href="https://arxiv.org/abs/2604.06391" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">arXiv:2604.06391</a></div>
-        </div>
-        <div class="nature-item">
-          <div class="nature-head"><div class="nature-title">A Vision Foundation Model for Single-Cell Biology via Spatial Gene Cartography</div><div class="nature-venue">scVision</div></div>
-          <div class="nature-meta"><span>Preparing for submission · Nature</span><span class="dot-sep"></span><a href="https://arxiv.org/abs/2607.14163" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">arXiv:2607.14163</a></div>
+          <div class="nature-meta"><span>Nature Biomedical Engineering · Under revision</span><span class="dot-sep"></span><a href="https://arxiv.org/abs/2512.07040" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">arXiv:2512.07040</a></div>
         </div>
         <div class="nature-item">
           <div class="nature-head"><div class="nature-title">Knowledge Graph Modulated Deep Learning for Limited-Sample Clinical Data Analysis</div><div class="nature-venue">Graph-in-Graph</div></div>
-          <div class="nature-meta"><span>Preparing for submission · Nature Biomedical Engineering</span><span class="dot-sep"></span><a href="https://arxiv.org/abs/2605.24162" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">arXiv:2605.24162</a></div>
+          <div class="nature-meta"><span>Nature Communications · Under revision</span><span class="dot-sep"></span><a href="https://arxiv.org/abs/2605.24162" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">arXiv:2605.24162</a></div>
         </div>
         <div class="nature-item">
-          <div class="nature-head"><div class="nature-title">GenoIntig: A Structure-Preserving Deep Learning Pipeline for Single-Cell RNA-seq Integration</div><div class="nature-venue">GenoIntig</div></div>
-          <div class="nature-meta"><span>Structure-preserving single-cell integration</span><span class="dot-sep"></span><a href="https://www.techrxiv.org/doi/abs/10.36227/techrxiv.176410489.90812149" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">TechRxiv preprint</a></div>
+          <div class="nature-head"><div class="nature-title">A Vision Foundation Model for Single-Cell Biology via Spatial Gene Cartography</div><div class="nature-venue">scVision</div></div>
+          <div class="nature-meta"><span>Nature · With editor</span><span class="dot-sep"></span><a href="https://arxiv.org/abs/2607.14163" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">arXiv:2607.14163</a></div>
+        </div>
+        <div class="nature-item">
+          <div class="nature-head"><div class="nature-title">Language-Encoded Network Topology Enables Large Language Models to Reason About Complex Networks</div><div class="nature-venue">BioGlyph</div></div>
+          <div class="nature-meta"><span>Submitted to Nature Communications</span><span class="dot-sep"></span><a href="https://arxiv.org/abs/2609.03229" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">arXiv:2609.03229</a><a href="https://islamlab.org/bioglyph/" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">Explore BioGlyph ↗</a></div>
+        </div>
+        <div class="nature-item">
+          <div class="nature-head"><div class="nature-title">Resource-Efficient Agent Orchestration for Biomedical Analysis and Clinical Prediction</div><div class="nature-venue">Jeus</div></div>
+          <div class="nature-meta"><span>Submitted to Nature</span><span class="dot-sep"></span><a href="https://islamlab.org/jeus/" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">Explore Jeus ↗</a></div>
+        </div>
+        <div class="nature-item">
+          <div class="nature-head"><div class="nature-title">A Local Orchestration Harness for Molecular Design with Foundation Models</div><div class="nature-venue">MolCrew</div></div>
+          <div class="nature-meta"><span>arXiv preprint</span><span class="dot-sep"></span><a href="https://arxiv.org/abs/2611.03676" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">arXiv:2611.03676</a></div>
+        </div>
+        <div class="nature-item">
+          <div class="nature-head"><div class="nature-title">Learning from Non-Biological Graphs Enables Foundation Modeling of Biological Networks</div><div class="nature-venue">BioNetFM</div></div>
+          <div class="nature-meta"><span>Submitted to The Innovation</span></div>
+        </div>
+        <div class="nature-item">
+          <div class="nature-head"><div class="nature-title">GenoRefine: A Post-Integration Refinement Framework for Single-Cell RNA-Sequencing Embedding Geometry</div><div class="nature-venue">GenoRefine</div></div>
+          <div class="nature-meta"><span>IEEE Transactions on Computational Biology and Bioinformatics · Revised manuscript resubmitted</span><span class="dot-sep"></span><a href="https://doi.org/10.36227/techrxiv.176410489.90812149/v1" target="_blank" rel="noopener noreferrer" class="a-link-underline a-link-underline--soft">Earlier TechRxiv preprint</a></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer-profile"><strong>Sakib Mostafa</strong><span>Postdoctoral Scholar · Stanford School of Medicine</span></div>
+    <div class="footer-profile"><strong>Sakib Mostafa</strong><span>Dean’s Postdoctoral Fellow · Stanford School of Medicine</span></div>
     <div class="footer-links"><a href="mailto:sakib@stanford.edu">Email</a><a href="https://med.stanford.edu/profiles/sakib-mostafa" target="_blank" rel="noopener noreferrer">Stanford</a><a href="https://scholar.google.com/citations?user=iDKl2-AAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Scholar</a><a href="https://www.linkedin.com/in/sakib-mostafa/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://orcid.org/0000-0002-4777-7832" target="_blank" rel="noopener noreferrer">ORCID</a></div>
     <span>© 2026</span>
   </footer>
