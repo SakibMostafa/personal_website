@@ -41,7 +41,7 @@
   };
   let active = 'dynomap';
   let started = performance.now();
-  let cycleTimer;
+  let cycleTimer; let running=!reduceMotion, frame=0;
 
   const rgba = (hex, alpha) => {
     const value = parseInt(hex.slice(1), 16);
@@ -59,7 +59,7 @@
     ctx.fillStyle = '#728087';
     ctx.font = '600 10px "DM Sans", sans-serif';
     ctx.textAlign = align;
-    ctx.fillText(text.toUpperCase(), x, y);
+    const narrow=canvas.clientWidth<425; ctx.fillStyle='#4e5658';ctx.font=(narrow?'600 18px':'500 14px')+' Arial, sans-serif';if(narrow){text=({'Unordered table':'Table','Learned continuous map':'Learned map','Biological network':'Network','Feature · edge · structure channels':'Image channels','Unseen protein network':'New network','Single-cell expression':'Gene expression','Reusable cell representation':'Cell representation','Patient expression':'Patient data','Clinical prediction':'Prediction','Pathway-structured patient graphs':'Patient graphs'})[text]||text;}const maxWidth=align==='center'?198:(x>310?Math.min(610-x,204):172);ctx.fillText(text,x,y,maxWidth);
   };
   const bezierPoint = (t, p0, p1, p2, p3) => {
     const u = 1 - t;
@@ -77,15 +77,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  const background = (w, h) => {
-    ctx.clearRect(0, 0, w, h);
-    const glow = ctx.createRadialGradient(w * .68, h * .43, 20, w * .68, h * .43, w * .46);
-    glow.addColorStop(0, 'rgba(51,127,130,.07)');
-    glow.addColorStop(1, 'rgba(51,127,130,0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, w, h);
-  };
-
+  const background = (w,h) => ctx.clearRect(0,0,w,h);
   const flowParticles = (progress, color, w, h, lanes = 7) => {
     const p0 = {x:w*.27,y:h*.45}, p1 = {x:w*.39,y:h*.27}, p2 = {x:w*.49,y:h*.69}, p3 = {x:w*.59,y:h*.44};
     for (let i = 0; i < lanes; i += 1) {
@@ -369,15 +361,15 @@
   };
 
   const draw = (time) => {
-    const box=canvas.getBoundingClientRect(),w=box.width,h=box.height;
-    const progress=reduceMotion ? .86 : ((time-started)%5000)/5000;
+    const box=canvas.getBoundingClientRect(),w=620,h=328; if(!box.width)return; ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+    const progress=!running ? .86 : ((time-started)%5000)/5000;
     background(w,h);
     if(active==='dynomap') drawDynomap(progress,w,h);
     else if(active==='graph') drawGraph2Image(progress,w,h);
     else if(active==='foundation') drawFoundation(progress,w,h);
     else if(active==='gig') drawGiG(progress,w,h);
     else drawScVision(progress,w,h);
-    window.requestAnimationFrame(draw);
+    if(running)frame=window.requestAnimationFrame(draw);
   };
 
   const activate = (name,manual=false) => {
@@ -390,7 +382,7 @@
     });
     copy.style.setProperty('--tool-color',data.color);
     kicker.textContent=data.kicker;headline.textContent=data.headline;phase.textContent=data.phase;
-    if(manual && !reduceMotion) schedule();
+    if(!running)draw(performance.now());
   };
   const schedule = () => {
     window.clearInterval(cycleTimer);
@@ -400,9 +392,27 @@
     },5000);
   };
 
-  tabs.forEach((tab)=>tab.addEventListener('click',()=>activate(tab.dataset.tool,true)));
-  window.addEventListener('resize',resize,{passive:true});
-  resize();
-  if(!reduceMotion) schedule();
-  window.requestAnimationFrame(draw);
+  const pause=root.querySelector('.run-diagram');
+  function playback(value) {
+    running=value;
+    window.clearInterval(cycleTimer);
+    window.cancelAnimationFrame(frame);
+    pause.textContent=value?'Ⅱ':'▷';
+    pause.title=value?'Pause animation':'Play animation';
+    pause.setAttribute('aria-label',pause.title);
+    if(value)schedule();
+    draw(performance.now());
+  }
+  pause.addEventListener('click',()=>playback(!running));
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>{activate(tab.dataset.tool,true);playback(false);});
+    tab.addEventListener('keydown',event=>{
+      if(!['ArrowRight','ArrowLeft'].includes(event.key))return;
+      event.preventDefault();
+      const next=tabs[(i+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];
+      next.focus();next.click();
+    });
+  });
+  new ResizeObserver(()=>{resize(); if(!running) draw(performance.now());}).observe(canvas);
+  resize();playback(!reduceMotion);
 })();
